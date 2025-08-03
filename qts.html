@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bestie Deep Dive</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #ffe6f0;
+      color: #5a2a44;
+      padding: 2rem 1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    #mainContent {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .topBox {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .topBox h1 {
+      font-size: 1.8rem;
+      margin: 0.3rem 0;
+      color: #d46585;
+      text-shadow: 1px 1px 3px #ffcee4;
+    }
+
+    .subtitle {
+      font-size: 1rem;
+      color: #a64d79;
+      margin-bottom: 0.7rem;
+      font-weight: 600;
+    }
+
+    .box {
+      background: #ffd1e6;
+      padding: 0.8rem 1.3rem;
+      border-radius: 20px;
+      max-width: 350px;
+      color: #9d5678;
+      font-weight: 590;
+      font-style: italic;
+      letter-spacing: 0.03em;
+      box-shadow: 0 4px 8px rgba(255,105,180,0.3);
+      font-size: 1rem;
+      margin: 0 auto 2rem;
+    }
+
+    form {
+      max-width: 720px;
+      width: 100%;
+      background: #fff0f7;
+      border-radius: 20px;
+      box-shadow: 0 8px 20px rgba(255, 105, 180, 0.25);
+      padding: 2rem 2.5rem;
+      box-sizing: border-box;
+    }
+
+    fieldset {
+      border: none;
+      border-bottom: 1.5px solid #ffd1e6;
+      padding: 1.2rem 0;
+    }
+
+    fieldset:last-of-type {
+      border-bottom: none;
+    }
+
+    h3 {
+      margin-bottom: 0.5rem;
+      color: #7e3a5e;
+      font-weight: 600;
+      font-size: 1.05rem;
+      letter-spacing: 0.03em;
+    }
+
+    textarea {
+      width: 95%;
+      padding: 0.9rem 1rem;
+      border: 2px solid #ffb6d9;
+      border-radius: 15px;
+      font-size: 1rem;
+      color: #6a3450;
+      background: #fff6fb;
+      box-shadow: inset 0 2px 6px #ffd1e6;
+      resize: none;
+      overflow: hidden;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+      font-family: 'Poppins', sans-serif;
+      line-height: 1.4;
+    }
+
+    textarea:focus {
+      border-color: #ff7fbf;
+      box-shadow: 0 0 8px #ff88c2;
+      outline: none;
+      background: #ffeaf4;
+    }
+
+    textarea:disabled {
+      background-color: #f8d6e0;
+      color: #b37a8f;
+      cursor: not-allowed;
+    }
+
+    button {
+      display: block;
+      margin: 2.5rem auto 0;
+      padding: 0.9rem 3rem;
+      font-size: 1.15rem;
+      font-weight: 600;
+      background: linear-gradient(45deg, #ff78b1, #ff4a91);
+      color: white;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      box-shadow: 0 8px 15px rgba(255, 74, 145, 0.45);
+      transition: background 0.4s ease, transform 0.2s ease;
+      user-select: none;
+    }
+
+    button:hover {
+      background: linear-gradient(45deg, rgba(255, 74, 145, 0.45), #ff78b1);
+      transform: scale(1.05);
+    }
+
+    #messageFrame {
+      display: none;
+      width: 100%;
+      height: 100vh;
+      border: none;
+    }
+
+    .radio-group {
+      display: flex;
+      gap: 1.5rem;
+      margin-top: 0.6rem;
+      color: #7e3a5e;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .radio-group label {
+      cursor: pointer;
+      user-select: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="mainContent">
+    <div class="topBox">
+      <h1>💞 Bestie Deep Dive 💞</h1>
+      <div class="subtitle">Be genuine TOUTOU</div>
+      <div class="box">🌸 farragh 9albk li obviously maabi aleya khouya</div>
+    </div>
+
+    <form id="deepForm">
+      <!-- Questions (1–25 text) -->
+      <fieldset><h3>1 – What's ur first impression of me?</h3><textarea></textarea></fieldset>
+      <fieldset><h3>2 – What do u think is my best quality?</h3><textarea></textarea></fieldset>
+      <fieldset><h3>3 – What's the biggest green flag u've ever seen in me?</h3><textarea></textarea></fieldset>
+      <fieldset><h3>4 – When I walk into a room full of strangers what do u think they notice first about me?</h3><textarea></textarea></fieldset>
+      <fieldset><h3>5 – What's one thing about me that recently surprised u?</h3><textarea></textarea></fieldset>
+      <fieldset><h3>6 – Tell me one thing I should learn from u?</h3><textarea></textarea></fieldset>
+      <fieldset><h3>7 – What's the thing u don't like about me?</h3><textarea></textarea></fieldset>
+      <fieldset><h3>8 – What's the one thing u've always wanted to change in me?</h3><textarea></textarea></fieldset>
+      <fieldset><h3>9 – Have u ever felt like I don't appreciate u enough?</h3><textarea></textarea></fieldset>
+      <fieldset><h3>10 – Do u ever feel like we're growing apart?</h3><textarea></textarea></fieldset>
+      <fieldset><h3>11 – Is there anything about our friendship u would like to change?</h3><textarea></textarea></fieldset>
+      <fieldset><h3>12 – What's the worst impression u've ever had of me and how was it changed?</h3><textarea></textarea></fieldset>
+      <fieldset><h3>13 – Tell me something I did that u didn't like but didn't tell me?</h3><textarea></textarea></fieldset>
+      <fieldset><h3>14 – What's something u still don't understand about me?</h3><textarea></textarea></fieldset>
+      <fieldset><h3>15 – What's the one thing u wish I understood better about u?</h3><textarea></textarea></fieldset>
+      <fieldset><h3>16 – What's something u want to know but find hard to say?</h3><textarea></textarea></fieldset>
+      <fieldset><h3>17 – Is there anything about ur past that u still haven't shared with me?</h3><textarea></textarea></fieldset>
+      <fieldset><h3>18 – What's the one thing u think I should let go of in my life and why?</h3><textarea></textarea></fieldset>
+      <fieldset><h3>19 – How do you describe me to others?</h3><textarea></textarea></fieldset>
+      <fieldset><h3>20 – What do u think I'm afraid to admit about myself?</h3><textarea></textarea></fieldset>
+      <fieldset><h3>21 – If today was the last day u could say anything to me what would u say?</h3><textarea></textarea></fieldset>
+      <fieldset><h3>22 – What do u think is the most misunderstood part of me ?</h3><textarea></textarea></fieldset>
+      <fieldset><h3>23 – What's one thing i should know about myself that i don't ?</h3><textarea></textarea></fieldset>
+      <fieldset><h3>24 – What's a moment with me that stayed in ur head?</h3><textarea></textarea></fieldset>
+      <fieldset><h3>25 – If u could ask me anything and get 100% honesty, what would it be?</h3><textarea></textarea></fieldset>
+
+      <!-- Radios (26–29) -->
+      <fieldset>
+        <h3>26 – Is being my friend ever difficult?</h3>
+        <div class="radio-group">
+          <label><input type="radio" name="q26" value="Yes" required /> Yes</label>
+          <label><input type="radio" name="q26" value="No" /> No</label>
+          <label><input type="radio" name="q26" value="Maybe" /> Maybe</label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <h3>27 – Have u changed since meeting me?</h3>
+        <div class="radio-group">
+          <label><input type="radio" name="q27" value="Yes" required /> Yes</label>
+          <label><input type="radio" name="q27" value="No" /> No</label>
+          <label><input type="radio" name="q27" value="Maybe" /> Maybe</label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <h3>28 – Is there anything i do that hurts u?</h3>
+        <div class="radio-group">
+          <label><input type="radio" name="q28" value="Yes" required /> Yes</label>
+          <label><input type="radio" name="q28" value="No" /> No</label>
+          <label><input type="radio" name="q28" value="Maybe" /> Maybe</label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <h3>29 – Is there something u pretend to like but actually don't just to keep peace?</h3>
+        <div class="radio-group">
+          <label><input type="radio" name="q29" value="Yes" required /> Yes</label>
+          <label><input type="radio" name="q29" value="No" /> No</label>
+          <label><input type="radio" name="q29" value="Maybe" /> Maybe</label>
+        </div>
+      </fieldset>
+
+      <button type="submit">Done 💋</button>
+    </form>
+  </div>
+
+  <iframe 
+    id="messageFrame" 
+    srcdoc="
+      <html>
+        <head>
+          <style>
+            body {
+              margin: 0;
+              padding: 0;
+              background: #ffe6f0;
+              font-family: 'Poppins', sans-serif;
+              display: flex;
+              justify-content: center;
+              align-items: center;
+              height: 100vh;
+              text-align: center;
+              flex-direction: column;
+              color: #d81e5b;
+            }
+            h1 {
+              font-size: 1.8rem;
+              margin-bottom: 0.2rem;
+              font-weight: 600;
+              text-shadow: 1px 1px 3px #ffcee4;
+            }
+            .subtitle {
+              font-size: 1.1rem;
+              color: #a64d79;
+              margin-bottom: 1rem;
+            }
+            .box {
+              background: #ffd1e6;
+              padding: 0.8rem 1.3rem;
+              border-radius: 20px;
+              max-width: 350px;
+              color: #9d5678;
+              font-weight: 600;
+              font-style: italic;
+              letter-spacing: 0.03em;
+              box-shadow: 0 4px 8px rgba(255,105,180,0.3);
+              font-size: 1.05rem;
+              margin-bottom: 2rem;
+              height:150px ;
+              display: flex;
+              justify-content: center;
+              align-items: center;
+              text-align: center;
+            }
+          </style>
+        </head>
+        <body>
+          <h1>💞 Bestie Deep Dive 💞</h1>
+          <div class='subtitle'>Well... that was something...</div>
+          <div class='box'>🌸 Khouya haw 9albk brsmi maabi tlaa...Guess i didn't lie toutou🤡❤️ </div>
+        </body>
+      </html>
+    ">
+  </iframe>
+
+  <script>
+    const textareas = document.querySelectorAll('textarea');
+
+    textareas.forEach((ta, i) => {
+      if (i !== 0) ta.disabled = true;
+
+      ta.addEventListener('input', () => {
+        if (ta.value.trim() !== '') {
+          if (textareas[i + 1]) textareas[i + 1].disabled = false;
+        } else {
+          for (let j = i + 1; j < textareas.length; j++) {
+            textareas[j].disabled = true;
+            textareas[j].value = '';
+            textareas[j].style.height = 'auto';
+          }
+        }
+        ta.style.height = 'auto';
+        ta.style.height = ta.scrollHeight + 'px';
+      });
+    });
+
+    document.getElementById('deepForm').addEventListener('submit', e => {
+      e.preventDefault();
+
+      const allTextareasFilled = Array.from(textareas).every(ta => ta.value.trim() !== '');
+      const radioNames = ['q26', 'q27', 'q28', 'q29'];
+      const allRadiosChecked = radioNames.every(name => document.querySelector(`input[name="${name}"]:checked`));
+
+      if (allTextareasFilled && allRadiosChecked) {
+        document.getElementById('mainContent').style.display = 'none';
+        document.getElementById('messageFrame').style.display = 'block';
+      } else {
+        if (!allTextareasFilled) {
+          const firstEmpty = Array.from(textareas).find(ta => ta.value.trim() === '');
+          firstEmpty.focus();
+        } else {
+          for (const name of radioNames) {
+            const checked = document.querySelector(`input[name="${name}"]:checked`);
+            if (!checked) {
+              document.querySelector(`input[name="${name}"]`).focus();
+              break;
+            }
+          }
+        }
+      }
+    });
+  </script>
+</body>
+</html>
